@@ -55,6 +55,12 @@ app.delete('/api/persons/:id', (request, response) => {
 app.post('/api/persons', (request, response) => {
   const body = request.body
 
+  if (!body) {
+    return response.status(400).json({
+      error: 'request body must be JSON with name and number'
+    })
+  }
+
   if (!body.name) {
     return response.status(400).json({
       error: 'name is required'
@@ -67,7 +73,7 @@ app.post('/api/persons', (request, response) => {
     })
   }
 
-  if (persons.some(person => person.name === body.name)) {
+  if (persons.some(person => person.name.toLowerCase() === body.name.toLowerCase())) {
     return response.status(409).json({
       error: 'name must be unique'
     })
