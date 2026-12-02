@@ -1,6 +1,6 @@
 const express = require('express')
-const app = express()
 const morgan = require('morgan')
+const app = express()
 
 app.use(express.json())
 app.use(morgan('tiny'))
@@ -69,9 +69,21 @@ app.post('/api/persons', (request, response) => {
     })
   }
 
+  if (typeof body.name !== 'string') {
+    return response.status(400).json({
+      error: 'name must be a string'
+    })
+  }
+
   if (!body.number) {
     return response.status(400).json({
       error: 'number is required'
+    })
+  }
+
+  if (typeof body.number !== 'string') {
+    return response.status(400).json({
+      error: 'number must be a string'
     })
   }
 
