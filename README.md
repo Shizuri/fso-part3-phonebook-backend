@@ -6,11 +6,6 @@ It stores people with a name and a phone number and is used by the phonebook Rea
 
 > **Note:** Data is kept in memory only. Every restart resets the phonebook to the four sample entries.
 
-## Requirements
-
-- Node.js 18 or newer (`npm run dev` uses `node --watch`, which needs 18.11 or newer)
-- npm
-
 ## Getting started
 
 Install the dependencies:
@@ -62,34 +57,6 @@ curl -X POST http://localhost:3001/api/persons \
   -H "Content-Type: application/json" \
   -d '{"name": "Ada Lovelace", "number": "39-44-5323523"}'
 ```
-
-### Errors
-
-Errors are returned as JSON in the form `{ "error": "..." }`.
-
-| Status | When                                                              |
-|--------|-------------------------------------------------------------------|
-| `400`  | No JSON body was sent, or `name` / `number` is missing or not a string |
-| `404`  | `GET /api/persons/:id` with an id that does not exist (no body)   |
-| `409`  | A person with the same name already exists (case-insensitive)    |
-
-Deleting an id that does not exist still returns `204`.
-
-A body that is not valid JSON (for example, cut off) is rejected with `400` by Express itself, with an HTML error page instead of the JSON format above.
-
-## Logging
-
-Every request is logged to the console with [morgan](https://github.com/expressjs/morgan), including the request body:
-
-```
-POST /api/persons 201 67 - 4.849 ms {\"name\":\"Ada Lovelace\",\"number\":\"39-44-5323523\"}
-```
-
-Morgan escapes the quotes in the body, so they appear as `\"` in the log.
-
-## CORS
-
-CORS is enabled for all origins, so the frontend can call the API from a different port during development (for example Vite on port 5173).
 
 ## Hosted at Render
 
