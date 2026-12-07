@@ -90,3 +90,7 @@ Morgan escapes the quotes in the body, so they appear as `\"` in the log.
 ## CORS
 
 CORS is enabled for all origins, so the frontend can call the API from a different port during development (for example Vite on port 5173).
+
+## Hosted at Render
+
+You can find the API hosted at [https://fso-part3-phonebook-backend-9qaj.onrender.com/api/persons](https://fso-part3-phonebook-backend-9qaj.onrender.com/api/persons)
